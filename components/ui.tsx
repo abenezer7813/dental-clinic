@@ -1,0 +1,60 @@
+import { site } from "@/lib/site";
+
+export function Section({ children, tone = "cream", label, title }: {
+  children?: React.ReactNode; tone?: "cream" | "white" | "sand" | "dark"; label?: string; title?: string;
+}) {
+  const bg = { cream: "bg-cream", white: "bg-white", sand: "bg-sand", dark: "bg-ink text-white" }[tone];
+  return (
+    <section className={`${bg} py-16`}>
+      <div className="wrap">
+        {label && <p className={`text-sm font-medium uppercase tracking-wide ${tone === "dark" ? "text-gold" : "text-gold-dark"}`}>{label}</p>}
+        {title && <h2 className="mb-8 mt-1 text-3xl font-medium">{title}</h2>}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export function PageHero({ label, title, children }: { label: string; title: string; children?: React.ReactNode }) {
+  return (
+    <section className="border-b border-line py-14">
+      <div className="wrap">
+        <p className="text-sm font-medium uppercase tracking-wide text-gold-dark">{label}</p>
+        <h1 className="mt-2 max-w-3xl text-4xl font-medium md:text-5xl">{title}</h1>
+        <div className="mt-4 max-w-2xl space-y-3 text-lg">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+export function Cards({ items }: { items: string[][] }) {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map(([title, text]) => (
+        <article key={title} className="card border-t-2 border-t-gold">
+          <h3 className="text-xl font-medium">{title}</h3>
+          <p className="mt-2">{text}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export function Visit() {
+  return (
+    <Section tone="white" label="Visit us" title="Location, contact and hours">
+      <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
+        <iframe src={site.mapEmbed} title="Map to the clinic" loading="lazy" className="h-96 w-full rounded-lg border border-line" />
+        <div className="card space-y-3">
+          <p className="font-medium">{site.address}</p>
+          <p><a href={site.tel} className="text-xl font-medium">{site.phone}</a></p>
+          <dl>{site.hours.map(([d, h]) => <div key={d} className="flex justify-between gap-4"><dt>{d}</dt><dd>{h}</dd></div>)}</dl>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a href={site.tel} className="btn">Call us</a>
+            <a href={site.directions} className="btn-light" target="_blank" rel="noreferrer">Get directions</a>
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+}
