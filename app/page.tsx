@@ -22,7 +22,7 @@ export default function Home() {
     <>
       <section className="py-12">
         <div className="wrap grid items-center gap-10 lg:grid-cols-2">
-          <div>
+          <div className="rise">
             <p className="text-sm font-medium uppercase tracking-wide text-gold-dark">Addis Ababa · Multidisciplinary care</p>
             <h1 className="mt-3 text-4xl font-medium md:text-5xl">Welcome to {site.name}</h1>
             <p className="mt-4 text-xl">{site.motto}</p>

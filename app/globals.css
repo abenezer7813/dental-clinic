@@ -19,3 +19,25 @@ body { background: var(--color-cream); color: var(--color-ink); }
 
 @keyframes drop-in { from { opacity: 0; transform: translateY(-0.5rem); } }
 .drop-in { animation: drop-in 0.2s ease-out; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
+
+.reveal { transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.reveal-hidden { opacity: 0; transform: translateY(1.5rem); transition: none; }
+
+/* Page headings and the home hero rise in on load */
+.rise > * { animation: rise 0.6s ease-out both; }
+.rise > *:nth-child(2) { animation-delay: 0.1s; }
+.rise > *:nth-child(3) { animation-delay: 0.2s; }
+.rise > *:nth-child(4) { animation-delay: 0.3s; }
+
+/* Cards lift on hover; buttons respond to hover and press */
+article.card, a.card { transition: translate 0.2s, box-shadow 0.2s, border-color 0.2s; }
+article.card:hover, a.card:hover { translate: 0 -4px; box-shadow: 0 10px 24px rgb(0 0 0 / 0.08); }
+.btn, .btn-light { transition: translate 0.15s, box-shadow 0.15s, scale 0.15s; }
+.btn:hover, .btn-light:hover { translate: 0 -2px; box-shadow: 0 6px 14px rgb(0 0 0 / 0.12); }
+.btn:active, .btn-light:active { scale: 0.97; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

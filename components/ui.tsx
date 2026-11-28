@@ -1,3 +1,4 @@
+import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 
 export function Section({ children, tone = "cream", label, title }: {
@@ -6,11 +7,11 @@ export function Section({ children, tone = "cream", label, title }: {
   const bg = { cream: "bg-cream", white: "bg-white", sand: "bg-sand", dark: "bg-ink text-white" }[tone];
   return (
     <section className={`${bg} py-16`}>
-      <div className="wrap">
+      <Reveal className="wrap">
         {label && <p className={`text-sm font-medium uppercase tracking-wide ${tone === "dark" ? "text-gold" : "text-gold-dark"}`}>{label}</p>}
         {title && <h2 className="mb-8 mt-1 text-3xl font-medium">{title}</h2>}
         {children}
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -18,7 +19,7 @@ export function Section({ children, tone = "cream", label, title }: {
 export function PageHero({ label, title, children }: { label: string; title: string; children?: React.ReactNode }) {
   return (
     <section className="border-b border-line py-14">
-      <div className="wrap">
+      <div className="wrap rise">
         <p className="text-sm font-medium uppercase tracking-wide text-gold-dark">{label}</p>
         <h1 className="mt-2 max-w-3xl text-4xl font-medium md:text-5xl">{title}</h1>
         <div className="mt-4 max-w-2xl space-y-3 text-lg">{children}</div>
