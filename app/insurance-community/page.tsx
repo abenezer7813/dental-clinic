@@ -19,7 +19,7 @@ export default function Insurance() {
           <a href={site.tel} className="btn-light">Call to become a partner</a>
         </div>
       </Section>
-      <div id="community" className="scroll-mt-40">
+      <div id="community" className="scroll-mt-24">
         <Section title="Community Reach Out Program">
           <div className="max-w-3xl space-y-4">
             <p>Through our annual program we provide free dental and oral treatment to more than 500 patients every year, prioritizing individuals and families who may not otherwise have access to the treatment they need.</p>
