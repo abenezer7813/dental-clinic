@@ -1,0 +1,24 @@
+# Dr. Emebet Special Dental Clinic website
+
+Next.js (static export), TypeScript and Tailwind CSS.
+
+## Run
+    npm install
+    npm run dev      # http://localhost:3000
+    npm run build    # static site in out/
+
+## Where things are
+- `lib/site.ts`: phone, address, hours, map links, menu
+- `app/*/page.tsx`: one folder per page
+- `public/images/`: logo and photos
+
+## Before launch
+- [ ] Clinic reviews all English wording (shortened from their document) and X-ray captions
+- [ ] Confirm phone, address and hours (taken from the Google listing)
+- [ ] Check the map shows the correct place
+- [ ] Add real links or forms for coverage, partnership and community registration
+- [ ] Amharic version and language switch
+- [ ] Permission for team photo and X-rays
+- [ ] Replace small reception and treatment room photos with originals
+- [ ] Remove or replace product images with company logos
+- [ ] Add a laser center photo
