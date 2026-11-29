@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
 export { default } from "../../insurance-community/page";
 
-export const metadata: Metadata = { title: { absolute: "ኢንሹራንስ እና ማኅበረሰብ | ዶ/ር እመቤት ልዩ የጥርስ ክሊኒክ" } };
+export const metadata = pageMeta("/insurance-community/", "am");

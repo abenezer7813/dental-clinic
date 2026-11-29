@@ -15,6 +15,7 @@ Next.js (static export), TypeScript and Tailwind CSS.
 
 ## Before launch
 - [ ] Clinic reviews all English wording (shortened from their document) and X-ray captions
+- [ ] Set the real web address (`url` in `lib/site.ts`) so sharing previews and the sitemap work
 - [ ] Confirm phone, address and hours (taken from the Google listing)
 - [ ] Check the map shows the correct place
 - [ ] Add real links or forms for coverage, partnership and community registration

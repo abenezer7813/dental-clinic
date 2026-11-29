@@ -1,9 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import T from "@/components/T";
-import type { Metadata } from "next";
 import { Cards, PageHero, Section } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Laser Oral Medicine" };
+export const metadata = pageMeta("/laser/");
 
 const services = [
   ["Orofacial pain and neurosensory disorders", "Photobiomodulation protocols as part of managing trigeminal neuralgia, neuropathic orofacial pain, altered sensation after procedures and selected nerve disturbances."],

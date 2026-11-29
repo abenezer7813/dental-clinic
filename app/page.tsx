@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import T from "@/components/T";
 import Count from "@/components/Count";
 import Rows from "@/components/Rows";
@@ -5,6 +6,8 @@ import Img from "@/components/Img";
 import Link from "@/components/LocalLink";
 import { Cards, Section, Visit } from "@/components/ui";
 import { site } from "@/lib/site";
+
+export const metadata = pageMeta("/");
 
 const stats = [["30+", "Years of dental and oral care"], ["15+", "Areas of specialization"], ["70+", "Team members"], ["1,000+", "Implant procedures completed"]];
 const centers = [

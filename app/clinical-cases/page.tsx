@@ -1,9 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import T from "@/components/T";
-import type { Metadata } from "next";
 import Gallery from "./Gallery";
 import { PageHero, Section } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Clinical Cases" };
+export const metadata = pageMeta("/clinical-cases/");
 
 export default function Cases() {
   return (

@@ -1,9 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import T from "@/components/T";
-import type { Metadata } from "next";
 import { Cards, PageHero, Section } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Insurance & Community" };
+export const metadata = pageMeta("/insurance-community/");
 
 // TODO: the clinic's three links (coverage, partnership, registration) are not provided yet,
 // so these buttons call the clinic for now.

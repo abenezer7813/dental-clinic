@@ -1,9 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import T from "@/components/T";
 import Img from "@/components/Img";
-import type { Metadata } from "next";
 import { PageHero, Section } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Clinical Technology" };
+export const metadata = pageMeta("/technology/");
 
 const rows = [
   { title: "Zfx Inhouse5x CAD CAM", images: ["zfx-mill"], text: "Introduced by Dr. Emebet Clinic as the first of its kind in Ethiopia. This German engineered five axis milling system works wet and dry. Our laboratory can make more than 200 prosthetic units in a full production day, including zirconia crowns and bridges, veneers, inlays, onlays and implant supported prostheses." },

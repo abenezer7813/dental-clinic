@@ -1,9 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import T from "@/components/T";
-import type { Metadata } from "next";
 import { Cards, PageHero, Section } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Implant Center" };
+export const metadata = pageMeta("/implant-center/");
 
 const scope = [
   ["Implant procedures", "Conventional, immediate and multiple implants; full arch and full mouth reconstruction; immediate rehabilitation; mini, short, angulated, zygomatic and pterygoid implants."],

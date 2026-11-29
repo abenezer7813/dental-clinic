@@ -1,9 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import T from "@/components/T";
 import Img from "@/components/Img";
-import type { Metadata } from "next";
 import { PageHero, Section, Visit } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata = pageMeta("/contact/");
 
 export default function Contact() {
   return (

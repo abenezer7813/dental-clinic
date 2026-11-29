@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
 export { default } from "../../clinical-cases/page";
 
-export const metadata: Metadata = { title: { absolute: "የሕክምና ምሳሌዎች | ዶ/ር እመቤት ልዩ የጥርስ ክሊኒክ" } };
+export const metadata = pageMeta("/clinical-cases/", "am");

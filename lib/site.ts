@@ -1,4 +1,6 @@
 export const site = {
+  // TODO: set the real web address (or SITE_URL when building) before launch.
+  url: process.env.SITE_URL ?? "https://example.com",
   name: "Dr. Emebet Special Dental Clinic",
   motto: "A Tradition of Value, A Promise of Excellence.",
   // Taken from the Google listing. Confirm with the clinic before launch.

@@ -1,9 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import T from "@/components/T";
-import type { Metadata } from "next";
 import Link from "@/components/LocalLink";
 import { Cards, PageHero, Section } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Departments & Clinical Services" };
+export const metadata = pageMeta("/departments/");
 
 const departments = [
   ["Implantology & Oral Surgery", "Implant placement, bone reconstruction and full mouth rehabilitation."],

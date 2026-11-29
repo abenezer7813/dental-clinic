@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
 export { default } from "../../technology/page";
 
-export const metadata: Metadata = { title: { absolute: "ቴክኖሎጂ | ዶ/ር እመቤት ልዩ የጥርስ ክሊኒክ" } };
+export const metadata = pageMeta("/technology/", "am");
