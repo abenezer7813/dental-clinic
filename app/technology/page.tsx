@@ -31,7 +31,7 @@ export default function Technology() {
           </div>
         </Section>
       ))}
-      <Section tone="dark" title="Advanced diagnosis. Intelligent planning. Precision treatment.">
+      <Section tone="white" title="Advanced diagnosis. Intelligent planning. Precision treatment.">
         <p><T k={"Technology does not replace clinical expertise. It lets our specialists work with more information, consistency and precision."} /></p>
       </Section>
     </>
