@@ -1,0 +1,273 @@
+From a12ff2208b150c15312821fb8c93ab656ff69f92 Mon Sep 17 00:00:00 2001
+From: Abenezer Tariku <abenezer7813@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 10:15:00 +0300
+Subject: [PATCH 1/2] Make header one row with a More dropdown
+
+---
+ app/globals.css                  |  3 ++
+ app/insurance-community/page.tsx |  2 +-
+ components/Header.tsx            | 86 +++++++++++++++++++++++++-------
+ 3 files changed, 71 insertions(+), 20 deletions(-)
+
+diff --git a/app/globals.css b/app/globals.css
+index 8bceaa2..1d9a95f 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -16,3 +16,6 @@ body { background: var(--color-cream); color: var(--color-ink); }
+ @utility card { background: white; border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 1.5rem; }
+ @utility btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 0.5rem; padding: 0.75rem 1.5rem; font-weight: 500; background: var(--color-ink); color: white; }
+ @utility btn-light { display: inline-flex; align-items: center; justify-content: center; border-radius: 0.5rem; padding: 0.75rem 1.5rem; font-weight: 500; background: white; border: 1px solid var(--color-line); }
++
++@keyframes drop-in { from { opacity: 0; transform: translateY(-0.5rem); } }
++.drop-in { animation: drop-in 0.2s ease-out; }
+diff --git a/app/insurance-community/page.tsx b/app/insurance-community/page.tsx
+index d3c7923..fdf2f85 100644
+--- a/app/insurance-community/page.tsx
++++ b/app/insurance-community/page.tsx
+@@ -19,7 +19,7 @@ export default function Insurance() {
+           <a href={site.tel} className="btn-light">Call to become a partner</a>
+         </div>
+       </Section>
+-      <div id="community" className="scroll-mt-40">
++      <div id="community" className="scroll-mt-24">
+         <Section title="Community Reach Out Program">
+           <div className="max-w-3xl space-y-4">
+             <p>Through our annual program we provide free dental and oral treatment to more than 500 patients every year, prioritizing individuals and families who may not otherwise have access to the treatment they need.</p>
+diff --git a/components/Header.tsx b/components/Header.tsx
+index 334f7cc..39798d1 100644
+--- a/components/Header.tsx
++++ b/components/Header.tsx
+@@ -1,41 +1,89 @@
+ "use client";
+ import Link from "next/link";
+ import { usePathname } from "next/navigation";
+-import { useState } from "react";
++import { useEffect, useRef, useState } from "react";
+ import { nav, site } from "@/lib/site";
+ 
++// Links shown directly in the header; everything else goes under "More".
++const primaryHrefs = ["/", "/departments/", "/implant-center/", "/technology/", "/contact/"];
++const primary = nav.filter(([, href]) => primaryHrefs.includes(href));
++const more = nav.filter(([, href]) => !primaryHrefs.includes(href));
++
+ export default function Header() {
+   const path = usePathname();
+-  const [open, setOpen] = useState(false);
++  const [menu, setMenu] = useState(false);
++  const [dropdown, setDropdown] = useState(false);
++  const dropdownRef = useRef<HTMLLIElement>(null);
++
++  useEffect(() => { setMenu(false); setDropdown(false); }, [path]);
++
++  useEffect(() => {
++    const onPointer = (e: PointerEvent) => {
++      if (!dropdownRef.current?.contains(e.target as Node)) setDropdown(false);
++    };
++    const onKey = (e: KeyboardEvent) => {
++      if (e.key === "Escape") { setDropdown(false); setMenu(false); }
++    };
++    document.addEventListener("pointerdown", onPointer);
++    document.addEventListener("keydown", onKey);
++    return () => {
++      document.removeEventListener("pointerdown", onPointer);
++      document.removeEventListener("keydown", onKey);
++    };
++  }, []);
++
++  const link = (label: string, href: string, extra = "") => (
++    <Link href={href} onClick={() => { setMenu(false); setDropdown(false); }}
++      aria-current={path === href ? "page" : undefined}
++      className={`inline-block whitespace-nowrap border-b-2 py-2 transition-colors hover:text-gold-dark ${path === href ? "border-gold font-medium" : "border-transparent"} ${extra}`}>
++      {label}
++    </Link>
++  );
++
+   return (
+     <header className="sticky top-0 z-20 border-b border-line bg-cream">
+       <div className="wrap flex items-center justify-between gap-4 py-2">
+-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
++        <Link href="/" className="flex items-center gap-3">
+           <img src="/images/logo.png" alt="" className="h-16 w-auto" />
+-          <span className="leading-tight">
++          <span className="whitespace-nowrap leading-tight">
+             <span className="block text-lg font-medium">Dr. Emebet</span>
+             <span className="block text-sm font-medium text-gold-dark">Special Dental Clinic</span>
+           </span>
+         </Link>
++
++        <nav aria-label="Main" className="hidden lg:block">
++          <ul className="flex items-center gap-5 xl:gap-8">
++            {primary.map(([label, href]) => <li key={href}>{link(label, href)}</li>)}
++            <li ref={dropdownRef} className="relative">
++              <button type="button" aria-expanded={dropdown} aria-controls="more-menu" onClick={() => setDropdown(!dropdown)}
++                className={`flex cursor-pointer items-center gap-1 border-b-2 py-2 transition-colors hover:text-gold-dark ${more.some(([, h]) => h === path) ? "border-gold font-medium" : "border-transparent"}`}>
++                More
++                <span aria-hidden="true" className={`text-gold-dark transition-transform ${dropdown ? "rotate-180" : ""}`}>▾</span>
++              </button>
++              {dropdown && (
++                <ul id="more-menu" className="drop-in absolute right-0 top-full mt-2 min-w-56 rounded-lg border border-line bg-white p-2 shadow-lg">
++                  {more.map(([label, href]) => <li key={href}>{link(label, href, "mx-2")}</li>)}
++                </ul>
++              )}
++            </li>
++          </ul>
++        </nav>
++
+         <div className="flex items-center gap-2">
+-          <a href={site.tel} className="btn hidden sm:inline-flex">Call us</a>
+-          <button className="btn-light xl:hidden" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
+-            {open ? "Close" : "Menu"}
++          <a href={site.tel} className="btn hidden whitespace-nowrap sm:inline-flex">Call us</a>
++          <button type="button" className="btn-light lg:hidden" aria-expanded={menu} aria-controls="mobile-menu" onClick={() => setMenu(!menu)}>
++            {menu ? "Close" : "Menu"}
+           </button>
+         </div>
+       </div>
+-      <nav id="menu" aria-label="Main" className={`${open ? "block" : "hidden"} border-t border-line xl:block`}>
+-        <ul className="wrap flex flex-col py-2 xl:flex-row xl:justify-between">
+-          {nav.map(([label, href]) => (
+-            <li key={href}>
+-              <Link href={href} onClick={() => setOpen(false)} aria-current={path === href ? "page" : undefined}
+-                className={`inline-block border-b-2 py-2 ${path === href ? "border-gold font-medium" : "border-transparent"}`}>
+-                {label}
+-              </Link>
+-            </li>
+-          ))}
+-        </ul>
+-      </nav>
++
++      {menu && (
++        <nav id="mobile-menu" aria-label="Mobile" className="drop-in max-h-[65vh] overflow-y-auto border-t border-line lg:hidden">
++          <ul className="wrap flex flex-col py-2">
++            {nav.map(([label, href]) => <li key={href}>{link(label, href)}</li>)}
++          </ul>
++        </nav>
++      )}
+     </header>
+   );
+ }
+-- 
+2.43.0
+
+
+From 03054ee2a49d3c79cd3ac6b609341dae6fb3322f Mon Sep 17 00:00:00 2001
+From: Abenezer Tariku <abenezer7813@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 10:15:04 +0300
+Subject: [PATCH 2/2] Add scroll, load and hover animations
+
+---
+ app/globals.css       | 22 ++++++++++++++++++++++
+ app/page.tsx          |  2 +-
+ components/Reveal.tsx | 25 +++++++++++++++++++++++++
+ components/ui.tsx     |  7 ++++---
+ 4 files changed, 52 insertions(+), 4 deletions(-)
+ create mode 100644 components/Reveal.tsx
+
+diff --git a/app/globals.css b/app/globals.css
+index 1d9a95f..100791e 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -19,3 +19,25 @@ body { background: var(--color-cream); color: var(--color-ink); }
+ 
+ @keyframes drop-in { from { opacity: 0; transform: translateY(-0.5rem); } }
+ .drop-in { animation: drop-in 0.2s ease-out; }
++
++@keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
++
++.reveal { transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
++.reveal-hidden { opacity: 0; transform: translateY(1.5rem); transition: none; }
++
++/* Page headings and the home hero rise in on load */
++.rise > * { animation: rise 0.6s ease-out both; }
++.rise > *:nth-child(2) { animation-delay: 0.1s; }
++.rise > *:nth-child(3) { animation-delay: 0.2s; }
++.rise > *:nth-child(4) { animation-delay: 0.3s; }
++
++/* Cards lift on hover; buttons respond to hover and press */
++article.card, a.card { transition: translate 0.2s, box-shadow 0.2s, border-color 0.2s; }
++article.card:hover, a.card:hover { translate: 0 -4px; box-shadow: 0 10px 24px rgb(0 0 0 / 0.08); }
++.btn, .btn-light { transition: translate 0.15s, box-shadow 0.15s, scale 0.15s; }
++.btn:hover, .btn-light:hover { translate: 0 -2px; box-shadow: 0 6px 14px rgb(0 0 0 / 0.12); }
++.btn:active, .btn-light:active { scale: 0.97; }
++
++@media (prefers-reduced-motion: reduce) {
++  *, *::before, *::after { animation: none !important; transition: none !important; }
++}
+diff --git a/app/page.tsx b/app/page.tsx
+index 942afcb..d2d2a15 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -22,7 +22,7 @@ export default function Home() {
+     <>
+       <section className="py-12">
+         <div className="wrap grid items-center gap-10 lg:grid-cols-2">
+-          <div>
++          <div className="rise">
+             <p className="text-sm font-medium uppercase tracking-wide text-gold-dark">Addis Ababa · Multidisciplinary care</p>
+             <h1 className="mt-3 text-4xl font-medium md:text-5xl">Welcome to {site.name}</h1>
+             <p className="mt-4 text-xl">{site.motto}</p>
+diff --git a/components/Reveal.tsx b/components/Reveal.tsx
+new file mode 100644
+index 0000000..aeec093
+--- /dev/null
++++ b/components/Reveal.tsx
+@@ -0,0 +1,25 @@
++"use client";
++import { useEffect, useRef } from "react";
++
++// Fades content in as it scrolls into view. Content stays visible without JavaScript
++// and for people who have asked their device to reduce motion.
++export default function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
++  const ref = useRef<HTMLDivElement>(null);
++
++  useEffect(() => {
++    const el = ref.current;
++    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
++    if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen
++    el.classList.add("reveal-hidden");
++    const observer = new IntersectionObserver(([entry]) => {
++      if (entry.isIntersecting) {
++        el.classList.remove("reveal-hidden");
++        observer.disconnect();
++      }
++    }, { rootMargin: "0px 0px -40px 0px" });
++    observer.observe(el);
++    return () => { observer.disconnect(); el.classList.remove("reveal-hidden"); };
++  }, []);
++
++  return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
++}
+diff --git a/components/ui.tsx b/components/ui.tsx
+index 88a475d..cd23167 100644
+--- a/components/ui.tsx
++++ b/components/ui.tsx
+@@ -1,3 +1,4 @@
++import Reveal from "@/components/Reveal";
+ import { site } from "@/lib/site";
+ 
+ export function Section({ children, tone = "cream", label, title }: {
+@@ -6,11 +7,11 @@ export function Section({ children, tone = "cream", label, title }: {
+   const bg = { cream: "bg-cream", white: "bg-white", sand: "bg-sand", dark: "bg-ink text-white" }[tone];
+   return (
+     <section className={`${bg} py-16`}>
+-      <div className="wrap">
++      <Reveal className="wrap">
+         {label && <p className={`text-sm font-medium uppercase tracking-wide ${tone === "dark" ? "text-gold" : "text-gold-dark"}`}>{label}</p>}
+         {title && <h2 className="mb-8 mt-1 text-3xl font-medium">{title}</h2>}
+         {children}
+-      </div>
++      </Reveal>
+     </section>
+   );
+ }
+@@ -18,7 +19,7 @@ export function Section({ children, tone = "cream", label, title }: {
+ export function PageHero({ label, title, children }: { label: string; title: string; children?: React.ReactNode }) {
+   return (
+     <section className="border-b border-line py-14">
+-      <div className="wrap">
++      <div className="wrap rise">
+         <p className="text-sm font-medium uppercase tracking-wide text-gold-dark">{label}</p>
+         <h1 className="mt-2 max-w-3xl text-4xl font-medium md:text-5xl">{title}</h1>
+         <div className="mt-4 max-w-2xl space-y-3 text-lg">{children}</div>
+-- 
+2.43.0
