@@ -1,5 +1,6 @@
+import T from "@/components/T";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import { Cards, PageHero, Section } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Departments & Clinical Services" };
@@ -25,19 +26,19 @@ export default function Departments() {
   return (
     <>
       <PageHero label="15+ areas of specialization" title="Departments & Clinical Services">
-        <p>Preventive care, restorative dentistry, specialist treatment, advanced surgery, oral medicine, diagnostics and complex rehabilitation within one institution.</p>
+        <p><T k={"Preventive care, restorative dentistry, specialist treatment, advanced surgery, oral medicine, diagnostics and complex rehabilitation within one institution."} /></p>
       </PageHero>
       <Section tone="white" label="More than three decades of restorative excellence" title="Prosthodontics & Advanced Oral Rehabilitation">
         <div className="max-w-3xl space-y-4">
-          <p>One of our longest standing departments. We provide zirconia and ceramic crowns and bridges, veneers, inlays, onlays, implant supported restorations, complete and partial dentures and full mouth rehabilitation.</p>
-          <p>Our specialists work directly with our in house laboratory, which keeps close control over fit, function, aesthetics and final quality.</p>
+          <p><T k={"One of our longest standing departments. We provide zirconia and ceramic crowns and bridges, veneers, inlays, onlays, implant supported restorations, complete and partial dentures and full mouth rehabilitation."} /></p>
+          <p><T k={"Our specialists work directly with our in house laboratory, which keeps close control over fit, function, aesthetics and final quality."} /></p>
         </div>
       </Section>
       <Section title="All departments">
         <Cards items={departments} />
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/implant-center/" className="btn-light">Implant Center</Link>
-          <Link href="/laser/" className="btn-light">Laser Center</Link>
+          <Link href="/implant-center/" className="btn-light"><T k={"Implant Center"} /></Link>
+          <Link href="/laser/" className="btn-light"><T k={"Laser Center"} /></Link>
         </div>
       </Section>
     </>

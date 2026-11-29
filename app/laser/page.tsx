@@ -1,3 +1,4 @@
+import T from "@/components/T";
 import type { Metadata } from "next";
 import { Cards, PageHero, Section } from "@/components/ui";
 import { site } from "@/lib/site";
@@ -15,12 +16,12 @@ export default function Laser() {
   return (
     <>
       <PageHero label="Center for laser oral medicine" title="Laser Oral Medicine, Photobiomodulation & Neurosensory Care">
-        <p>A dedicated center bringing together surgical laser technology, light based therapy, endodontics, oral medicine and neurosensory care.</p>
+        <p><T k={"A dedicated center bringing together surgical laser technology, light based therapy, endodontics, oral medicine and neurosensory care."} /></p>
       </PageHero>
       <Section tone="white" title="What the center treats">
         <Cards items={services} />
-        <p className="mt-6">Suitability for any treatment is decided after a clinical examination.</p>
-        <a href={site.tel} className="btn mt-6">Call us</a>
+        <p className="mt-6"><T k={"Suitability for any treatment is decided after a clinical examination."} /></p>
+        <a href={site.tel} className="btn mt-6"><T k={"Call us"} /></a>
       </Section>
     </>
   );

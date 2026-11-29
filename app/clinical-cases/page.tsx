@@ -1,3 +1,4 @@
+import T from "@/components/T";
 import type { Metadata } from "next";
 import Gallery from "./Gallery";
 import { PageHero, Section } from "@/components/ui";
@@ -8,7 +9,7 @@ export default function Cases() {
   return (
     <>
       <PageHero label="X-rays" title="Clinical Cases">
-        <p>Select an X-ray to see it larger.</p>
+        <p><T k={"Select an X-ray to see it larger."} /></p>
       </PageHero>
       <Section tone="dark" title="Implants">
         <Gallery items={[["case-1", "Implants in the upper and lower jaws"], ["case-2", "Implant supported bridges in the upper and lower jaws"]]} />

@@ -1,3 +1,4 @@
+import T from "@/components/T";
 import Reveal from "@/components/Reveal";
 import { site } from "@/lib/site";
 
@@ -8,8 +9,8 @@ export function Section({ children, tone = "cream", label, title }: {
   return (
     <section className={`${bg} py-16`}>
       <Reveal className="wrap">
-        {label && <p className={`text-sm font-medium uppercase tracking-wide ${tone === "dark" ? "text-gold" : "text-gold-dark"}`}>{label}</p>}
-        {title && <h2 className="mb-8 mt-1 text-3xl font-medium">{title}</h2>}
+        {label && <p className={`text-sm font-medium uppercase tracking-wide ${tone === "dark" ? "text-gold" : "text-gold-dark"}`}><T k={label} /></p>}
+        {title && <h2 className="mb-8 mt-1 text-3xl font-medium"><T k={title} /></h2>}
         {children}
       </Reveal>
     </section>
@@ -20,8 +21,8 @@ export function PageHero({ label, title, children }: { label: string; title: str
   return (
     <section className="border-b border-line py-14">
       <div className="wrap rise">
-        <p className="text-sm font-medium uppercase tracking-wide text-gold-dark">{label}</p>
-        <h1 className="mt-2 max-w-3xl text-4xl font-medium md:text-5xl">{title}</h1>
+        <p className="text-sm font-medium uppercase tracking-wide text-gold-dark"><T k={label} /></p>
+        <h1 className="mt-2 max-w-3xl text-4xl font-medium md:text-5xl"><T k={title} /></h1>
         <div className="mt-4 max-w-2xl space-y-3 text-lg">{children}</div>
       </div>
     </section>
@@ -33,8 +34,8 @@ export function Cards({ items }: { items: string[][] }) {
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {items.map(([title, text]) => (
         <article key={title} className="card border-t-2 border-t-gold">
-          <h3 className="text-xl font-medium">{title}</h3>
-          <p className="mt-2">{text}</p>
+          <h3 className="text-xl font-medium"><T k={title} /></h3>
+          <p className="mt-2"><T k={text} /></p>
         </article>
       ))}
     </div>
@@ -47,12 +48,12 @@ export function Visit() {
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
         <iframe src={site.mapEmbed} title="Map to the clinic" loading="lazy" className="h-96 w-full rounded-lg border border-line" />
         <div className="card space-y-3">
-          <p className="font-medium">{site.address}</p>
+          <p className="font-medium"><T k={site.address} /></p>
           <p><a href={site.tel} className="text-xl font-medium">{site.phone}</a></p>
-          <dl>{site.hours.map(([d, h]) => <div key={d} className="flex justify-between gap-4"><dt>{d}</dt><dd>{h}</dd></div>)}</dl>
+          <dl>{site.hours.map(([d, h]) => <div key={d} className="flex justify-between gap-4"><dt><T k={d} /></dt><dd><T k={h} /></dd></div>)}</dl>
           <div className="flex flex-wrap gap-3 pt-2">
-            <a href={site.tel} className="btn">Call us</a>
-            <a href={site.directions} className="btn-light" target="_blank" rel="noreferrer">Get directions</a>
+            <a href={site.tel} className="btn"><T k={"Call us"} /></a>
+            <a href={site.directions} className="btn-light" target="_blank" rel="noreferrer"><T k={"Get directions"} /></a>
           </div>
         </div>
       </div>

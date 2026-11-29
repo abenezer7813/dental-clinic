@@ -1,3 +1,5 @@
+import T from "@/components/T";
+import Img from "@/components/Img";
 import type { Metadata } from "next";
 import { PageHero, Section } from "@/components/ui";
 
@@ -14,23 +16,23 @@ export default function Technology() {
   return (
     <>
       <PageHero label="Center for advanced clinical technology" title="Technology designed around better planning">
-        <p>Diagnosis, treatment planning, digital design, manufacturing and 3D printing connected within one institution.</p>
+        <p><T k={"Diagnosis, treatment planning, digital design, manufacturing and 3D printing connected within one institution."} /></p>
       </PageHero>
       {rows.map((r, i) => (
         <Section key={r.title} tone={i % 2 ? "cream" : "white"}>
           <div className="grid items-center gap-8 md:grid-cols-2">
             <div className={i % 2 ? "md:order-2" : ""}>
-              <h2 className="text-2xl font-medium">{r.title}</h2>
-              <p className="mt-3">{r.text}</p>
+              <h2 className="text-2xl font-medium"><T k={r.title} /></h2>
+              <p className="mt-3"><T k={r.text} /></p>
             </div>
             <div className="grid gap-4">
-              {r.images.map((n) => <img key={n} src={`/images/${n}.jpg`} alt={r.title} loading="lazy" className="h-80 w-full rounded-lg border border-line bg-white object-contain p-3" />)}
+              {r.images.map((n) => <Img key={n} src={`/images/${n}.jpg`} alt={r.title} loading="lazy" className="h-80 w-full rounded-lg border border-line bg-white object-contain p-3" />)}
             </div>
           </div>
         </Section>
       ))}
       <Section tone="dark" title="Advanced diagnosis. Intelligent planning. Precision treatment.">
-        <p>Technology does not replace clinical expertise. It lets our specialists work with more information, consistency and precision.</p>
+        <p><T k={"Technology does not replace clinical expertise. It lets our specialists work with more information, consistency and precision."} /></p>
       </Section>
     </>
   );

@@ -1,4 +1,6 @@
-import Link from "next/link";
+import T from "@/components/T";
+import Img from "@/components/Img";
+import Link from "@/components/LocalLink";
 import { Cards, Section, Visit } from "@/components/ui";
 import { site } from "@/lib/site";
 
@@ -23,20 +25,20 @@ export default function Home() {
       <section className="py-12">
         <div className="wrap grid items-center gap-10 lg:grid-cols-2">
           <div className="rise">
-            <p className="text-sm font-medium uppercase tracking-wide text-gold-dark">Addis Ababa · Multidisciplinary care</p>
-            <h1 className="mt-3 text-4xl font-medium md:text-5xl">Welcome to {site.name}</h1>
-            <p className="mt-4 text-xl">{site.motto}</p>
+            <p className="text-sm font-medium uppercase tracking-wide text-gold-dark"><T k={"Addis Ababa · Multidisciplinary care"} /></p>
+            <h1 className="mt-3 text-4xl font-medium md:text-5xl"><T k={"Welcome to"} /> <T k={site.name} /></h1>
+            <p className="mt-4 text-xl"><T k={site.motto} /></p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={site.tel} className="btn">Call us</a>
-              <a href={site.directions} className="btn-light" target="_blank" rel="noreferrer">Get directions</a>
+              <a href={site.tel} className="btn"><T k={"Call us"} /></a>
+              <a href={site.directions} className="btn-light" target="_blank" rel="noreferrer"><T k={"Get directions"} /></a>
             </div>
           </div>
-          <img src="/images/building.jpg" alt="The building that houses the clinic" className="h-[28rem] w-full rounded-lg object-cover" />
+          <Img src="/images/building.jpg" alt="The building that houses the clinic" className="h-[28rem] w-full rounded-lg object-cover" />
         </div>
         <dl className="wrap mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {stats.map(([n, l]) => (
             <div key={l} className="card flex flex-col border-t-2 border-t-gold">
-              <dt className="order-2 mt-1">{l}</dt><dd className="text-4xl font-medium">{n}</dd>
+              <dt className="order-2 mt-1"><T k={l} /></dt><dd className="text-4xl font-medium"><T k={n} /></dd>
             </div>
           ))}
         </dl>
@@ -44,12 +46,12 @@ export default function Home() {
 
       <Section tone="white">
         <div className="grid items-center gap-10 lg:grid-cols-2">
-          <img src="/images/team.jpg" alt="Members of the clinic team" className="w-full rounded-lg" />
+          <Img src="/images/team.jpg" alt="Members of the clinic team" className="w-full rounded-lg" />
           <div className="space-y-4">
-            <h2 className="text-3xl font-medium">Three decades of advanced dental and oral care</h2>
-            <p>For more than three decades, Dr. Emebet Clinic has helped shape the standard of advanced dental and oral care in Ethiopia and across Africa.</p>
-            <p>What began with a vision and personal dedication to elevate dentistry has grown into a multidisciplinary center bringing together more than 15 areas of specialization and a team of over 70 specialists, clinicians, dental technicians, nurses, assistants and healthcare professionals.</p>
-            <p>Patients have travelled to us from across Ethiopia, Africa and abroad for specialist consultation, advanced treatment and long-term oral healthcare.</p>
+            <h2 className="text-3xl font-medium"><T k={"Three decades of advanced dental and oral care"} /></h2>
+            <p><T k={"For more than three decades, Dr. Emebet Clinic has helped shape the standard of advanced dental and oral care in Ethiopia and across Africa."} /></p>
+            <p><T k={"What began with a vision and personal dedication to elevate dentistry has grown into a multidisciplinary center bringing together more than 15 areas of specialization and a team of over 70 specialists, clinicians, dental technicians, nurses, assistants and healthcare professionals."} /></p>
+            <p><T k={"Patients have travelled to us from across Ethiopia, Africa and abroad for specialist consultation, advanced treatment and long-term oral healthcare."} /></p>
           </div>
         </div>
       </Section>
@@ -59,10 +61,10 @@ export default function Home() {
           {centers.map(([href, img, title, text]) => (
             <Link key={href} href={href} className="card block hover:border-gold">
               {img
-                ? <img src={`/images/${img}.jpg`} alt="" className="h-52 w-full object-contain" />
+                ? <Img src={`/images/${img}.jpg`} alt="" className="h-52 w-full object-contain" />
                 : <div aria-hidden="true" className="flex h-52 items-center justify-center rounded bg-cream text-6xl text-gold">✳</div>}
-              <h3 className="mt-4 text-xl font-medium">{title}</h3>
-              <p className="mt-2">{text}</p>
+              <h3 className="mt-4 text-xl font-medium"><T k={title} /></h3>
+              <p className="mt-2"><T k={text} /></p>
             </Link>
           ))}
         </div>
@@ -70,20 +72,20 @@ export default function Home() {
 
       <Section tone="sand" label="Clinical departments" title="Comprehensive multidisciplinary care">
         <Cards items={departments} />
-        <Link href="/departments/" className="mt-6 inline-block font-medium text-gold-dark">View all departments →</Link>
+        <Link href="/departments/" className="mt-6 inline-block font-medium text-gold-dark"><T k={"View all departments →"} /></Link>
       </Section>
 
       <Section>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="card">
-            <h2 className="text-2xl font-medium">Community Reach Out Program</h2>
-            <p className="my-4">We provide free dental and oral treatment to more than 500 patients every year, prioritizing individuals and families who may not otherwise have access to the care they need.</p>
-            <Link href="/insurance-community/#community" className="btn">Learn more</Link>
+            <h2 className="text-2xl font-medium"><T k={"Community Reach Out Program"} /></h2>
+            <p className="my-4"><T k={"We provide free dental and oral treatment to more than 500 patients every year, prioritizing individuals and families who may not otherwise have access to the care they need."} /></p>
+            <Link href="/insurance-community/#community" className="btn"><T k={"Learn more"} /></Link>
           </div>
           <div className="card">
-            <h2 className="text-2xl font-medium">Insurance and corporate care</h2>
-            <p className="my-4">Our institutional partners include Ethiopian Airlines and UNHCR, together with multiple insurance companies, corporations and organizations.</p>
-            <Link href="/insurance-community/" className="btn">Check your coverage</Link>
+            <h2 className="text-2xl font-medium"><T k={"Insurance and corporate care"} /></h2>
+            <p className="my-4"><T k={"Our institutional partners include Ethiopian Airlines and UNHCR, together with multiple insurance companies, corporations and organizations."} /></p>
+            <Link href="/insurance-community/" className="btn"><T k={"Check your coverage"} /></Link>
           </div>
         </div>
       </Section>

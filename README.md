@@ -9,7 +9,8 @@ Next.js (static export), TypeScript and Tailwind CSS.
 
 ## Where things are
 - `lib/site.ts`: phone, address, hours, map links, menu
-- `app/*/page.tsx`: one folder per page
+- `app/*/page.tsx`: one folder per page; `app/am/` holds the Amharic addresses
+- `lib/am.ts`: Amharic text
 - `public/images/`: logo and photos
 
 ## Before launch
@@ -17,7 +18,7 @@ Next.js (static export), TypeScript and Tailwind CSS.
 - [ ] Confirm phone, address and hours (taken from the Google listing)
 - [ ] Check the map shows the correct place
 - [ ] Add real links or forms for coverage, partnership and community registration
-- [ ] Amharic version and language switch
+- [ ] Native speaker and clinic review of the Amharic text (lib/am.ts)
 - [ ] Permission for team photo and X-rays
 - [ ] Replace small reception and treatment room photos with originals
 - [ ] Remove or replace product images with company logos
