@@ -38,6 +38,10 @@ article.card:hover, a.card:hover { translate: 0 -4px; box-shadow: 0 10px 24px rg
 .btn:hover, .btn-light:hover { translate: 0 -2px; box-shadow: 0 6px 14px rgb(0 0 0 / 0.12); }
 .btn:active, .btn-light:active { scale: 0.97; }
 
+/* Cards appearing row by row */
+.row-hidden { opacity: 0; }
+.row-appear { animation: rise 0.6s ease-out backwards; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

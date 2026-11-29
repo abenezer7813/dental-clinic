@@ -1,5 +1,6 @@
 import T from "@/components/T";
 import Reveal from "@/components/Reveal";
+import Rows from "@/components/Rows";
 import { site } from "@/lib/site";
 
 export function Section({ children, tone = "cream", label, title }: {
@@ -31,14 +32,14 @@ export function PageHero({ label, title, children }: { label: string; title: str
 
 export function Cards({ items }: { items: string[][] }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <Rows className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {items.map(([title, text]) => (
         <article key={title} className="card border-t-2 border-t-gold">
           <h3 className="text-xl font-medium"><T k={title} /></h3>
           <p className="mt-2"><T k={text} /></p>
         </article>
       ))}
-    </div>
+    </Rows>
   );
 }
 

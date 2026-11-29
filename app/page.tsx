@@ -1,4 +1,6 @@
 import T from "@/components/T";
+import Count from "@/components/Count";
+import Rows from "@/components/Rows";
 import Img from "@/components/Img";
 import Link from "@/components/LocalLink";
 import { Cards, Section, Visit } from "@/components/ui";
@@ -35,13 +37,13 @@ export default function Home() {
           </div>
           <Img src="/images/building.jpg" alt="The building that houses the clinic" className="h-[28rem] w-full rounded-lg object-cover" />
         </div>
-        <dl className="wrap mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <Rows as="dl" className="wrap mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {stats.map(([n, l]) => (
             <div key={l} className="card flex flex-col border-t-2 border-t-gold">
-              <dt className="order-2 mt-1"><T k={l} /></dt><dd className="text-4xl font-medium"><T k={n} /></dd>
+              <dt className="order-2 mt-1"><T k={l} /></dt><dd className="text-4xl font-medium"><Count value={n} /></dd>
             </div>
           ))}
-        </dl>
+        </Rows>
       </section>
 
       <Section tone="white">
@@ -57,7 +59,7 @@ export default function Home() {
       </Section>
 
       <Section label="Specialized centers" title="Three centers of clinical focus">
-        <div className="grid gap-4 md:grid-cols-3">
+        <Rows className="grid gap-4 md:grid-cols-3">
           {centers.map(([href, img, title, text]) => (
             <Link key={href} href={href} className="card block hover:border-gold">
               {img
@@ -67,7 +69,7 @@ export default function Home() {
               <p className="mt-2"><T k={text} /></p>
             </Link>
           ))}
-        </div>
+        </Rows>
       </Section>
 
       <Section tone="sand" label="Clinical departments" title="Comprehensive multidisciplinary care">
@@ -76,7 +78,7 @@ export default function Home() {
       </Section>
 
       <Section>
-        <div className="grid gap-4 md:grid-cols-2">
+        <Rows className="grid gap-4 md:grid-cols-2">
           <div className="card">
             <h2 className="text-2xl font-medium"><T k={"Community Reach Out Program"} /></h2>
             <p className="my-4"><T k={"We provide free dental and oral treatment to more than 500 patients every year, prioritizing individuals and families who may not otherwise have access to the care they need."} /></p>
@@ -87,7 +89,7 @@ export default function Home() {
             <p className="my-4"><T k={"Our institutional partners include Ethiopian Airlines and UNHCR, together with multiple insurance companies, corporations and organizations."} /></p>
             <Link href="/insurance-community/" className="btn"><T k={"Check your coverage"} /></Link>
           </div>
-        </div>
+        </Rows>
       </Section>
       <Visit />
     </>
