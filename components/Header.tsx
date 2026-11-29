@@ -4,6 +4,7 @@ import T from "@/components/T";
 import { isAmharic, localHref, switchPath } from "@/lib/i18n";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { am } from "@/lib/am";
 import { nav, site } from "@/lib/site";
 
 // Links shown directly in the header; everything else goes under "More".
@@ -19,6 +20,17 @@ export default function Header() {
   const [menu, setMenu] = useState(false);
   const [dropdown, setDropdown] = useState(false);
   const dropdownRef = useRef<HTMLLIElement>(null);
+  const pointer = useRef("");
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const menuLabel = menu ? "Close" : "Menu";
+
+  // Mouse: opens on hover. The short delay forgives the pointer slipping off for a moment.
+  const hover = (type: string, open: boolean) => {
+    if (type !== "mouse") return;
+    clearTimeout(closeTimer.current);
+    if (open) setDropdown(true);
+    else closeTimer.current = setTimeout(() => setDropdown(false), 200);
+  };
 
   useEffect(() => { setMenu(false); setDropdown(false); }, [path]);
 
@@ -59,16 +71,25 @@ export default function Header() {
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-6">
             {primary.map(([label, href]) => <li key={href}>{link(label, href)}</li>)}
-            <li ref={dropdownRef} className="relative">
-              <button type="button" aria-expanded={dropdown} aria-controls="more-menu" onClick={() => setDropdown(!dropdown)}
+            <li ref={dropdownRef} className="relative"
+              onPointerEnter={(e) => hover(e.pointerType, true)}
+              onPointerLeave={(e) => hover(e.pointerType, false)}
+              onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setDropdown(false); }}>
+              {/* Click still works for touch screens and keyboards, which can't hover */}
+              <button type="button" aria-expanded={dropdown} aria-controls="more-menu"
+                onPointerDown={(e) => { pointer.current = e.pointerType; }}
+                onClick={(e) => setDropdown(e.detail > 0 && pointer.current === "mouse" ? true : !dropdown)}
                 className={`flex cursor-pointer items-center gap-1 border-b-2 py-2 transition-colors hover:text-gold-dark ${more.some(([, h]) => h === path) ? "border-gold font-medium" : "border-transparent"}`}>
                 <T k="More" />
                 <span aria-hidden="true" className={`text-gold-dark transition-transform ${dropdown ? "rotate-180" : ""}`}>▾</span>
               </button>
               {dropdown && (
-                <ul id="more-menu" className="drop-in absolute right-0 top-full mt-2 min-w-56 rounded-lg border border-line bg-white p-2 shadow-lg">
-                  {more.map(([label, href]) => <li key={href}>{link(label, href, "mx-2")}</li>)}
-                </ul>
+                // pt-2 instead of a margin, so there is no gap that would close the menu
+                <div className="absolute right-0 top-full pt-2">
+                  <ul id="more-menu" className="drop-in min-w-56 rounded-lg border border-line bg-white p-2 shadow-lg">
+                    {more.map(([label, href]) => <li key={href}>{link(label, href, "mx-2")}</li>)}
+                  </ul>
+                </div>
               )}
             </li>
           </ul>
@@ -79,8 +100,14 @@ export default function Header() {
             {amharic ? "English" : "አማርኛ"}
           </Link>
           <a href={site.tel} className="btn hidden whitespace-nowrap sm:inline-flex"><T k="Call us" /></a>
-          <button type="button" className="btn-light xl:hidden" aria-expanded={menu} aria-controls="mobile-menu" onClick={() => setMenu(!menu)}>
-            <T k={menu ? "Close" : "Menu"} />
+          <button type="button" className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-lg border border-line bg-white xl:hidden"
+            aria-label={amharic ? am[menuLabel] : menuLabel} aria-expanded={menu} aria-controls="mobile-menu" onClick={() => setMenu(!menu)}>
+            {/* Three bars that turn into a cross when the menu is open */}
+            <span aria-hidden="true" className="relative block h-4 w-6">
+              <span className={`absolute left-0 h-0.5 w-6 rounded bg-ink transition-all ${menu ? "top-[7px] rotate-45" : "top-0"}`} />
+              <span className={`absolute left-0 top-[7px] h-0.5 w-6 rounded bg-ink transition-opacity ${menu ? "opacity-0" : ""}`} />
+              <span className={`absolute left-0 h-0.5 w-6 rounded bg-ink transition-all ${menu ? "top-[7px] -rotate-45" : "top-[14px]"}`} />
+            </span>
           </button>
         </div>
       </div>
