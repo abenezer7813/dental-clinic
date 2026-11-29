@@ -96,8 +96,20 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href={switchPath(fullPath)} lang={amharic ? "en" : "am"} hrefLang={amharic ? "en" : "am"} className="btn-light whitespace-nowrap">
-            {amharic ? "English" : "አማርኛ"}
+          {/* Globe with both languages; the current one is highlighted and a click switches */}
+          <Link href={switchPath(fullPath)} hrefLang={amharic ? "en" : "am"} lang={amharic ? "en" : "am"}
+            aria-label={amharic ? "Switch to English" : "ወደ አማርኛ ቀይር"}
+            title={amharic ? "English" : "አማርኛ"}
+            className="flex h-12 items-center gap-2 whitespace-nowrap rounded-lg border border-line bg-white px-3 transition-colors hover:border-gold">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 text-gold-dark" fill="none" stroke="currentColor" strokeWidth="1.7">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+            </svg>
+            <span className="text-sm">
+              <span className={amharic ? "text-ink/50" : "font-medium"}>En</span>
+              <span className="text-ink/30"> / </span>
+              <span className={amharic ? "font-medium" : "text-ink/50"}>Am</span>
+            </span>
           </Link>
           <a href={site.tel} className="btn hidden whitespace-nowrap sm:inline-flex"><T k="Call us" /></a>
           <button type="button" className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-lg border border-line bg-white xl:hidden"
