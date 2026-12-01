@@ -105,7 +105,7 @@ export default function Header() {
               <circle cx="12" cy="12" r="9" />
               <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
             </svg>
-            <span className="text-sm">
+            <span className="hidden text-sm sm:inline">
               <span className={amharic ? "text-ink/50" : "font-medium"}>En</span>
               <span className="text-ink/30"> / </span>
               <span className={amharic ? "font-medium" : "text-ink/50"}>Am</span>

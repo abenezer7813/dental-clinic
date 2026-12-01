@@ -42,6 +42,21 @@ article.card:hover, a.card:hover { translate: 0 -4px; box-shadow: 0 10px 24px rg
 .row-hidden { opacity: 0; }
 .row-appear { animation: rise 0.6s ease-out backwards; }
 
+/* Machine pictures: float gently inside their card, with a gold light passing across.
+   Hovering the card zooms the picture. */
+@keyframes float { 50% { translate: 0 -10px; } }
+@keyframes sweep { 0% { translate: -120% 0; } 45%, 100% { translate: 320% 0; } }
+
+.machine { position: relative; overflow: hidden; }
+.machine img { animation: float 5s ease-in-out infinite; transition: scale 0.5s ease-out; }
+.machine:hover img, a.card:hover .machine img { scale: 1.06; }
+.machine::after {
+  content: ""; position: absolute; inset-block: 0; left: 0; width: 35%; pointer-events: none;
+  background: linear-gradient(105deg, transparent, rgb(201 162 58 / 0.18), transparent);
+  animation: sweep 5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .machine::after { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

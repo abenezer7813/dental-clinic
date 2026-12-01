@@ -26,7 +26,11 @@ export default function Technology() {
               <p className="mt-3"><T k={r.text} /></p>
             </div>
             <div className="grid gap-4">
-              {r.images.map((n) => <Img key={n} src={`/images/${n}.jpg`} alt={r.title} loading="lazy" className="h-80 w-full rounded-lg border border-line bg-white object-contain p-3" />)}
+              {r.images.map((n) => (
+                <div key={n} className="machine rounded-lg border border-line bg-white p-5">
+                  <Img src={`/images/${n}.jpg`} alt={r.title} loading="lazy" className="h-72 w-full object-contain" />
+                </div>
+              ))}
             </div>
           </div>
         </Section>

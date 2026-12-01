@@ -66,7 +66,7 @@ export default function Home() {
           {centers.map(([href, img, title, text]) => (
             <Link key={href} href={href} className="card block hover:border-gold">
               {img
-                ? <Img src={`/images/${img}.jpg`} alt="" className="h-52 w-full object-contain" />
+                ? <div className="machine rounded p-2"><Img src={`/images/${img}.jpg`} alt="" className="h-48 w-full object-contain" /></div>
                 : <div aria-hidden="true" className="flex h-52 items-center justify-center rounded bg-cream text-6xl text-gold">✳</div>}
               <h3 className="mt-4 text-xl font-medium"><T k={title} /></h3>
               <p className="mt-2"><T k={text} /></p>
