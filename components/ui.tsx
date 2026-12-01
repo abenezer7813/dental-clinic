@@ -1,6 +1,7 @@
 import T from "@/components/T";
 import Reveal from "@/components/Reveal";
 import Rows from "@/components/Rows";
+import Slide from "@/components/Slide";
 import { site } from "@/lib/site";
 
 export function Section({ children, tone = "cream", label, title }: {
@@ -53,8 +54,10 @@ export function Visit() {
   return (
     <Section tone="white" label="Visit us" title="Location, contact and hours">
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
-        <iframe src={site.mapEmbed} title="Map to the clinic" loading="lazy" className="h-96 w-full rounded-lg border border-line" />
-        <div className="card space-y-3">
+        <Slide from="left">
+          <iframe src={site.mapEmbed} title="Map to the clinic" loading="lazy" className="h-96 w-full rounded-lg border border-line" />
+        </Slide>
+        <Slide from="right" className="card space-y-3">
           <p className="font-medium"><T k={site.address} /></p>
           <p><a href={site.tel} className="text-xl font-medium">{site.phone}</a></p>
           <dl>{site.hours.map(([d, h]) => <div key={d} className="flex justify-between gap-4"><dt><T k={d} /></dt><dd><T k={h} /></dd></div>)}</dl>
@@ -62,7 +65,7 @@ export function Visit() {
             <a href={site.tel} className="btn"><T k={"Call us"} /></a>
             <a href={site.directions} className="btn-light" target="_blank" rel="noreferrer"><T k={"Get directions"} /></a>
           </div>
-        </div>
+        </Slide>
       </div>
     </Section>
   );

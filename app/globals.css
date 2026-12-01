@@ -66,6 +66,28 @@ h1, h2, h3, .display { font-family: var(--font-display); font-weight: 600 !impor
 .ornament span { width: 0.5rem; height: 0.5rem; rotate: 45deg; background: var(--color-gold); }
 .reveal-hidden .ornament::before, .reveal-hidden .ornament::after { width: 0; }
 
+/* Sliding in from the sides. overflow-x: clip stops sideways scrolling while content is off to one side. */
+main { overflow-x: clip; }
+.slide-from-left { opacity: 0; transform: translateX(-4rem); }
+.slide-from-right { opacity: 0; transform: translateX(4rem); }
+.slide-in { transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* Home banner: text from the left, photo from the right */
+@keyframes from-left { from { opacity: 0; transform: translateX(-3.5rem); } }
+@keyframes from-right { from { opacity: 0; transform: translateX(3.5rem); } }
+.enter-left > * { animation: from-left 0.9s ease-out both; }
+.enter-left > *:nth-child(2) { animation-delay: 0.15s; }
+.enter-left > *:nth-child(3) { animation-delay: 0.3s; }
+.enter-left > *:nth-child(4) { animation-delay: 0.45s; }
+.enter-right { animation: from-right 1s ease-out 0.2s both; }
+
+/* Photo with an offset gold frame and a very slow zoom */
+@keyframes slow-zoom { from { scale: 1; } to { scale: 1.08; } }
+.framed { position: relative; isolation: isolate; }
+.framed::before { content: ""; position: absolute; inset: 1.25rem -0.75rem -0.75rem 1.25rem; border: 2px solid var(--color-gold); border-radius: 0.5rem; z-index: -1; }
+.framed > div { overflow: hidden; border-radius: 0.5rem; }
+.framed img { animation: slow-zoom 14s ease-in-out infinite alternate; }
+
 @media (prefers-reduced-motion: reduce) {
   .machine::after { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -1,5 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import T from "@/components/T";
+import Slide from "@/components/Slide";
 import Link from "@/components/LocalLink";
 import { Cards, PageHero, Section } from "@/components/ui";
 
@@ -29,10 +30,10 @@ export default function Departments() {
         <p><T k={"Preventive care, restorative dentistry, specialist treatment, advanced surgery, oral medicine, diagnostics and complex rehabilitation within one institution."} /></p>
       </PageHero>
       <Section tone="white" label="More than three decades of restorative excellence" title="Prosthodontics & Advanced Oral Rehabilitation">
-        <div className="max-w-3xl space-y-4">
+        <Slide from="left" className="max-w-3xl space-y-4">
           <p><T k={"One of our longest standing departments. We provide zirconia and ceramic crowns and bridges, veneers, inlays, onlays, implant supported restorations, complete and partial dentures and full mouth rehabilitation."} /></p>
           <p><T k={"Our specialists work directly with our in house laboratory, which keeps close control over fit, function, aesthetics and final quality."} /></p>
-        </div>
+        </Slide>
       </Section>
       <Section title="All departments">
         <Cards items={departments} />

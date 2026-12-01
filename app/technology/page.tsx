@@ -1,5 +1,6 @@
 import { pageMeta } from "@/lib/seo";
 import T from "@/components/T";
+import Slide from "@/components/Slide";
 import Img from "@/components/Img";
 import { PageHero, Section } from "@/components/ui";
 
@@ -21,17 +22,17 @@ export default function Technology() {
       {rows.map((r, i) => (
         <Section key={r.title} tone={i % 2 ? "cream" : "white"}>
           <div className="grid items-center gap-8 md:grid-cols-2">
-            <div className={i % 2 ? "md:order-2" : ""}>
+            <Slide from={i % 2 ? "right" : "left"} className={i % 2 ? "md:order-2" : ""}>
               <h2 className="text-2xl font-medium"><T k={r.title} /></h2>
               <p className="mt-3"><T k={r.text} /></p>
-            </div>
-            <div className="grid gap-4">
+            </Slide>
+            <Slide from={i % 2 ? "left" : "right"} className="grid gap-4">
               {r.images.map((n) => (
                 <div key={n} className="machine rounded-lg border border-line bg-white p-5">
                   <Img src={`/images/${n}.jpg`} alt={r.title} loading="lazy" className="h-72 w-full object-contain" />
                 </div>
               ))}
-            </div>
+            </Slide>
           </div>
         </Section>
       ))}
