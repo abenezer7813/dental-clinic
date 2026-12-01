@@ -3,6 +3,8 @@ import "@fontsource/outfit/400.css";
 import "@fontsource/outfit/500.css";
 import "@fontsource/noto-sans-ethiopic/400.css";
 import "@fontsource/noto-sans-ethiopic/500.css";
+import "@fontsource/playfair-display/600.css";
+import "@fontsource/noto-serif-ethiopic/600.css";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";

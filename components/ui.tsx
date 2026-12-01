@@ -11,7 +11,12 @@ export function Section({ children, tone = "cream", label, title }: {
     <section className={`${bg} py-16`}>
       <Reveal className="wrap">
         {label && <p className={`text-sm font-medium uppercase tracking-wide ${tone === "dark" ? "text-gold" : "text-gold-dark"}`}><T k={label} /></p>}
-        {title && <h2 className="mb-8 mt-1 text-3xl font-medium"><T k={title} /></h2>}
+        {title && (
+          <>
+            <h2 className="mt-1 text-3xl md:text-4xl"><T k={title} /></h2>
+            <div className="ornament" aria-hidden="true"><span /></div>
+          </>
+        )}
         {children}
       </Reveal>
     </section>
@@ -20,11 +25,12 @@ export function Section({ children, tone = "cream", label, title }: {
 
 export function PageHero({ label, title, children }: { label: string; title: string; children?: React.ReactNode }) {
   return (
-    <section className="border-b border-line py-14">
+    <section className="page-hero relative overflow-hidden border-b border-line py-16">
       <div className="wrap rise">
         <p className="text-sm font-medium uppercase tracking-wide text-gold-dark"><T k={label} /></p>
         <h1 className="mt-2 max-w-3xl text-4xl font-medium md:text-5xl"><T k={title} /></h1>
         <div className="mt-4 max-w-2xl space-y-3 text-lg">{children}</div>
+        <div className="ornament !mb-0" aria-hidden="true"><span /></div>
       </div>
     </section>
   );

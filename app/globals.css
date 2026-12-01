@@ -8,6 +8,7 @@
   --color-sand: #f2f0ea;
   --color-line: #e5e1d8;
   --font-sans: "Outfit", "Noto Sans Ethiopic", system-ui, sans-serif;
+  --font-display: "Playfair Display", "Noto Serif Ethiopic", Georgia, serif;
 }
 
 body { background: var(--color-cream); color: var(--color-ink); }
@@ -56,7 +57,23 @@ article.card:hover, a.card:hover { translate: 0 -4px; box-shadow: 0 10px 24px rg
   animation: sweep 5s ease-in-out infinite;
 }
 
+/* Classic serif headings */
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 600 !important; }
+
+/* Small gold ornament: line, diamond, line */
+.ornament { display: flex; align-items: center; gap: 0.5rem; margin-block: 0.75rem 2rem; }
+.ornament::before, .ornament::after { content: ""; height: 1px; width: 3rem; background: var(--color-gold); transition: width 0.9s ease-out 0.3s; }
+.ornament span { width: 0.5rem; height: 0.5rem; rotate: 45deg; background: var(--color-gold); }
+.reveal-hidden .ornament::before, .reveal-hidden .ornament::after { width: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   .machine::after { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Page headings: soft gold rings in the corner */
+.page-hero::after {
+  content: ""; position: absolute; right: -8rem; top: -8rem; width: 26rem; height: 26rem; border-radius: 50%;
+  border: 1px solid rgb(201 162 58 / 0.45); pointer-events: none;
+  box-shadow: 0 0 0 2.5rem rgb(201 162 58 / 0.07), 0 0 0 5rem rgb(201 162 58 / 0.04);
 }
