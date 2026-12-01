@@ -88,6 +88,18 @@ main { overflow-x: clip; }
 .framed > div { overflow: hidden; border-radius: 0.5rem; }
 .framed img { animation: slow-zoom 14s ease-in-out infinite alternate; }
 
+/* Menu links: a gold line grows from the middle on hover */
+header nav a { position: relative; }
+header nav a::after { content: ""; position: absolute; inset: auto 0 -2px 0; height: 2px; background: var(--color-gold); scale: 0 1; transition: scale 0.3s ease-out; }
+header nav a:hover::after { scale: 1 1; }
+header { transition: box-shadow 0.3s; }
+header.scrolled { box-shadow: 0 6px 20px rgb(0 0 0 / 0.08); }
+
+/* Buttons: a light sheen passes across on hover */
+.btn { position: relative; overflow: hidden; }
+.btn::after { content: ""; position: absolute; inset-block: 0; left: -60%; width: 40%; transform: skewX(-20deg); background: rgb(201 162 58 / 0.45); transition: left 0.5s ease-out; }
+.btn:hover::after { left: 130%; }
+
 @media (prefers-reduced-motion: reduce) {
   .machine::after { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

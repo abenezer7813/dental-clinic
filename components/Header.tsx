@@ -19,6 +19,14 @@ export default function Header() {
   const path = amharic ? switchPath(fullPath) : fullPath;
   const [menu, setMenu] = useState(false);
   const [dropdown, setDropdown] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const dropdownRef = useRef<HTMLLIElement>(null);
   const pointer = useRef("");
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -58,7 +66,7 @@ export default function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-cream">
+    <header className={`sticky top-0 z-20 border-b border-line bg-cream ${scrolled ? "scrolled" : ""}`}>
       <div className="wrap flex items-center justify-between gap-4 py-2">
         <Link href={localHref("/", fullPath)} className="flex items-center gap-3">
           <img src="/images/logo.png" alt="" className="h-16 w-auto" />
