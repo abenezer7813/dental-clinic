@@ -2,6 +2,7 @@ import { pageMeta } from "@/lib/seo";
 import T from "@/components/T";
 import { Cards, PageHero, Section } from "@/components/ui";
 import { site } from "@/lib/site";
+import { PhoneIcon } from "@/components/Icons";
 
 export const metadata = pageMeta("/laser/");
 
@@ -21,7 +22,7 @@ export default function Laser() {
       <Section tone="white" title="What the center treats">
         <Cards items={services} />
         <p className="mt-6"><T k={"Suitability for any treatment is decided after a clinical examination."} /></p>
-        <a href={site.tel} className="btn mt-6"><T k={"Call us"} /></a>
+        <a href={site.tel} className="btn mt-6"><PhoneIcon className="h-5 w-5 text-gold" /><T k={"Call us"} /></a>
       </Section>
     </>
   );

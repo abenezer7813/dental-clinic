@@ -10,6 +10,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LangSync from "@/components/LangSync";
 import T from "@/components/T";
+import { PhoneIcon, PinIcon } from "@/components/Icons";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -43,9 +44,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <Footer />
-        <div className="fixed inset-x-0 bottom-0 z-20 flex gap-2 border-t border-line bg-cream p-3 sm:hidden">
-          <a href={site.tel} className="btn flex-1"><T k="Call" /></a>
-          <a href={site.directions} className="btn-light flex-1" target="_blank" rel="noreferrer"><T k="Directions" /></a>
+        <div className="fixed bottom-4 right-4 z-20 flex flex-col gap-3 sm:hidden">
+          <a href={site.directions} target="_blank" rel="noreferrer"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-gold bg-white text-gold-dark shadow-lg">
+            <PinIcon className="h-6 w-6" /><span className="sr-only"><T k="Directions" /></span>
+          </a>
+          <a href={site.tel} className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-gold shadow-lg">
+            <PhoneIcon className="h-6 w-6" /><span className="sr-only"><T k="Call" /></span>
+          </a>
         </div>
       </body>
     </html>

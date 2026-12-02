@@ -2,6 +2,7 @@ import { pageMeta } from "@/lib/seo";
 import T from "@/components/T";
 import { Cards, PageHero, Section } from "@/components/ui";
 import { site } from "@/lib/site";
+import { PhoneIcon } from "@/components/Icons";
 
 export const metadata = pageMeta("/implant-center/");
 
@@ -31,7 +32,7 @@ export default function ImplantCenter() {
       </Section>
       <Section tone="white" label="Department leadership" title="Dr. Leul Abiy">
         <p><T k={"Board Certified Implantologist · Chief Senior Oral Surgeon · Head of Oral Surgery Department"} /></p>
-        <a href={site.tel} className="btn mt-6"><T k={"Call us"} /></a>
+        <a href={site.tel} className="btn mt-6"><PhoneIcon className="h-5 w-5 text-gold" /><T k={"Call us"} /></a>
       </Section>
     </>
   );

@@ -7,6 +7,7 @@ import Img from "@/components/Img";
 import Link from "@/components/LocalLink";
 import { Cards, Section, Visit } from "@/components/ui";
 import { site } from "@/lib/site";
+import { PhoneIcon, PinIcon } from "@/components/Icons";
 
 export const metadata = pageMeta("/");
 
@@ -35,8 +36,8 @@ export default function Home() {
             <h1 className="mt-3 text-4xl leading-tight md:text-6xl"><T k={"Welcome to"} /> <T k={site.name} /></h1>
             <p className="display mt-5 border-l-2 border-gold pl-4 text-xl text-gold-dark"><T k={site.motto} /></p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={site.tel} className="btn"><T k={"Call us"} /></a>
-              <a href={site.directions} className="btn-light" target="_blank" rel="noreferrer"><T k={"Get directions"} /></a>
+              <a href={site.tel} className="btn"><PhoneIcon className="h-5 w-5 text-gold" /><T k={"Call us"} /></a>
+              <a href={site.directions} className="btn-light" target="_blank" rel="noreferrer"><PinIcon className="h-5 w-5 text-gold-dark" /><T k={"Get directions"} /></a>
             </div>
           </div>
           <div className="enter-right framed">

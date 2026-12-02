@@ -3,6 +3,7 @@ import Reveal from "@/components/Reveal";
 import Rows from "@/components/Rows";
 import Slide from "@/components/Slide";
 import { site } from "@/lib/site";
+import { PhoneIcon, PinIcon } from "@/components/Icons";
 
 export function Section({ children, tone = "cream", label, title }: {
   children?: React.ReactNode; tone?: "cream" | "white" | "sand" | "dark"; label?: string; title?: string;
@@ -62,8 +63,8 @@ export function Visit() {
           <p><a href={site.tel} className="text-xl font-medium">{site.phone}</a></p>
           <dl>{site.hours.map(([d, h]) => <div key={d} className="flex justify-between gap-4"><dt><T k={d} /></dt><dd><T k={h} /></dd></div>)}</dl>
           <div className="flex flex-wrap gap-3 pt-2">
-            <a href={site.tel} className="btn"><T k={"Call us"} /></a>
-            <a href={site.directions} className="btn-light" target="_blank" rel="noreferrer"><T k={"Get directions"} /></a>
+            <a href={site.tel} className="btn"><PhoneIcon className="h-5 w-5 text-gold" /><T k={"Call us"} /></a>
+            <a href={site.directions} className="btn-light" target="_blank" rel="noreferrer"><PinIcon className="h-5 w-5 text-gold-dark" /><T k={"Get directions"} /></a>
           </div>
         </Slide>
       </div>

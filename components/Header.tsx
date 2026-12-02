@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { am } from "@/lib/am";
 import { nav, site } from "@/lib/site";
+import { PhoneIcon } from "@/components/Icons";
 
 // Links shown directly in the header; everything else goes under "More".
 const primaryHrefs = ["/", "/departments/", "/implant-center/", "/technology/", "/contact/"];
@@ -66,7 +67,7 @@ export default function Header() {
   );
 
   return (
-    <header className={`sticky top-0 z-20 border-b border-line bg-cream ${scrolled ? "scrolled" : ""}`}>
+    <header className={`sticky top-0 z-20 border-b border-gold/50 bg-warm ${scrolled ? "scrolled" : ""}`}>
       <div className="wrap flex items-center justify-between gap-4 py-2">
         <Link href={localHref("/", fullPath)} className="flex items-center gap-3">
           <img src="/images/logo.png" alt="" className="h-16 w-auto" />
@@ -119,7 +120,7 @@ export default function Header() {
               <span className={amharic ? "font-medium" : "text-ink/50"}>Am</span>
             </span>
           </Link>
-          <a href={site.tel} className="btn hidden whitespace-nowrap sm:inline-flex"><T k="Call us" /></a>
+          <a href={site.tel} className="btn hidden whitespace-nowrap sm:inline-flex"><PhoneIcon className="h-5 w-5 text-gold" /><T k="Call us" /></a>
           <button type="button" className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-lg border border-line bg-white xl:hidden"
             aria-label={amharic ? am[menuLabel] : menuLabel} aria-expanded={menu} aria-controls="mobile-menu" onClick={() => setMenu(!menu)}>
             {/* Three bars that turn into a cross when the menu is open */}
